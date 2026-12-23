@@ -8,9 +8,12 @@ module.exports = [
     ignores: [
       "webpack.config.js",
       "eslint.config.js",
+      "playwright.config.js",
       ".eslintrc.js",
       "node_modules/**",
       "dist/**",
+      "playwright-report/**",
+      "test-results/**",
     ],
   },
   js.configs.recommended,
@@ -43,6 +46,26 @@ module.exports = [
       globals: {
         ...globals.node,
       },
+    },
+  },
+  {
+    files: ["e2e-tests/**/*.{js,jsx}"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+      },
+    },
+    rules: {
+      indent: ["error", 2],
+      "linebreak-style": ["error", "unix"],
+      quotes: ["error", "single"],
+      semi: ["error", "never"],
+      eqeqeq: "error",
+      "no-trailing-spaces": "error",
+      "object-curly-spacing": ["error", "always"],
+      "arrow-spacing": ["error", { before: true, after: true }],
     },
   },
   {
