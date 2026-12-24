@@ -25,3 +25,6 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run e2e tests
         run: npm run test:e2e
+      - name: Trigger Render deploy
+        if: success()
+        run: curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
